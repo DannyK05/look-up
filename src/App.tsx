@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useFetchSearchResults } from "./lib/hooks/useFetchSearchResults";
+import SearchCard from "./components/SearchCard";
+import StatePage from "./components/StatePage";
 
 function App() {
   const [searchData, setSearchData] = useState<string>();
@@ -7,7 +9,7 @@ function App() {
 
   return (
     <>
-      <main className="h-screen flex flex-col items-center justify-center space-y-2">
+      <main className="h-screen flex flex-col items-center justify-center space-y-2 pt-2">
         <div className="w-4/5 flex flex-col items-center space-y-2">
           <h1 className="font-[Oi] text-4xl">LookUp</h1>
           <p>Scan through the safari, that is the web.</p>
@@ -28,35 +30,26 @@ function App() {
           </div>
         </div>
 
-        <div className="w-4/5 h-3/4 px-2 py-3 overflow-y-auto flex flex-col items-start space-y-2">
-          {loading ? (
-            <p>Loading</p>
-          ) : data?.results && data.results.length > 0 ? (
-            data?.results.map(({ document_id, title, preview, url }) => (
-              <div
-                key={document_id}
-                className="w-full p-4 border border-gray-300 rounded-lg"
-              >
-                <h2 className="font-bold text-lg capitalize mb-2 hover:underline">
-                  <a href={url} target="_blank" rel="noopener noreferrer">
-                    {title}
-                  </a>
-                </h2>
-                <p className="text-sm">{preview}</p>
-                <a
-                  className="text-xs text-blue-500 hover:underline"
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Read more
-                </a>
-              </div>
-            ))
+        {loading ? (
+          <StatePage type="loading" />
+        ) : data?.results ? (
+          data.results.length > 0 ? (
+            <div className="w-3/5 h-3/4 px-2 py-3 overflow-y-auto flex flex-col items-start space-y-2">
+              {data?.results.map(({ document_id, title, preview, url }) => (
+                <SearchCard
+                  key={document_id}
+                  title={title}
+                  preview={preview}
+                  url={url}
+                />
+              ))}
+            </div>
           ) : (
-            <p>Nothing to see here</p>
-          )}
-        </div>
+            <StatePage type="empty" />
+          )
+        ) : (
+          <></>
+        )}
       </main>
     </>
   );
