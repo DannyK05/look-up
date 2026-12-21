@@ -24,9 +24,12 @@ body {
   font-family: "Mali", monospace;
 }
 
-h1,
+h1 {
+  font-family: "Oi", sans-serif;
+}
+
 h2,
 h3,
 h4 {
-  font-family: "Oi", sans-serif;
+  font-family: "ShortStack", sans-serif;
 }

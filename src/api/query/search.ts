@@ -1,7 +1,10 @@
 import { ENDPOINTS } from "../../lib/constants";
 import { generateValidUrl } from "../helper";
+import type { TSearchResults } from "./types";
 
-export async function fetchSearchResults(query: string) {
+export async function fetchSearchResults(
+  query: string,
+): Promise<TSearchResults> {
   try {
     const response = await fetch(
       generateValidUrl(ENDPOINTS.search, `q=${query}`),
