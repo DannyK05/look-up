@@ -1,2 +1,32 @@
 @import "tailwindcss";
 
+:root {
+  --background: #fef0b6;
+  --accent: #bbd3e0;
+  --foreground: #472f26;
+}
+
+@font-face {
+  font-family: "Mali";
+  src: url("/assets/fonts/Mali/Mali-Regular.ttf");
+}
+@font-face {
+  font-family: "Oi";
+  src: url("/assets/fonts/Oi/Oi-Regular.ttf");
+}
+@font-face {
+  font-family: "ShortStack";
+  src: url("/assets/fonts/Short_Stack/ShortStack-Regular.ttf");
+}
+
+body {
+  background-color: var(--background);
+  font-family: "Mali", monospace;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Oi", sans-serif;
+}
