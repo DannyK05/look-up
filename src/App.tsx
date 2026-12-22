@@ -1,55 +1,104 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useFetchSearchResults } from "./lib/hooks/useFetchSearchResults";
 import SearchCard from "./components/SearchCard";
 import StatePage from "./components/StatePage";
+import SearchBar from "./components/SearchBar";
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useMotionValueEvent,
+} from "motion/react";
 
 function App() {
   const [searchData, setSearchData] = useState<string>();
   const { handleFetchSearchResults, data, loading } = useFetchSearchResults();
+  const [isHeaderVisible, setIsHeaderVisible] = useState(false);
+  const searchResultRef = useRef<HTMLDivElement>(null);
+
+  const { scrollY } = useScroll({
+    container: searchResultRef,
+  });
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setIsHeaderVisible(latest > 80);
+  });
 
   return (
     <>
-      <main className="h-screen flex flex-col items-center justify-center space-y-2 pt-2">
-        <div className="w-4/5 flex flex-col items-center space-y-2">
-          <h1 className="font-[Oi] text-4xl">LookUp</h1>
-          <p>Scan through the safari, that is the web.</p>
-          <div className="w-1/2 h-10 flex items-center px-1 space-1 rounded-lg bg-white">
-            <input
-              className="w-full outline-0 px-2 hide-search-cancel"
-              type="search"
-              placeholder="Search for anything...."
-              value={searchData}
-              onChange={(e) => setSearchData(e.target.value)}
-            />
-            <button
-              onClick={() => searchData && handleFetchSearchResults(searchData)}
-              className="w-30 px-2 py-1 rounded-lg  font-bold text-white bg-[var(--foreground)]"
-            >
-              Search
-            </button>
-          </div>
-        </div>
+      <AnimatePresence>
+        {isHeaderVisible && (
+          <motion.header
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="fixed bg-[var(--background)] top-0 w-full flex items-center border-b-2 py-3 lg:px-3"
+          >
+            <div className="w-full flex items-center space-x-2 px-1 py-3 lg:justify-center lg:px-6 lg:items-center">
+              <motion.h1
+                layoutId="logo"
+                className="font-[Oi] lg:left lg:text-xl lg:fixed"
+              >
+                LookUp
+              </motion.h1>
 
-        {loading ? (
-          <StatePage type="loading" />
-        ) : data?.results ? (
-          data.results.length > 0 ? (
-            <div className="w-3/5 h-3/4 px-2 py-3 overflow-y-auto flex flex-col items-start space-y-2">
-              {data?.results.map(({ document_id, title, preview, url }) => (
+              <SearchBar
+                searchData={searchData ?? ""}
+                onSearchDataChange={setSearchData}
+                onClick={handleFetchSearchResults}
+              />
+            </div>
+          </motion.header>
+        )}
+      </AnimatePresence>
+
+      <main
+        className={`${isHeaderVisible ? "justify-end" : "justify-center"} h-screen flex flex-col items-center space-y-2 pt-2`}
+      >
+        <AnimatePresence>
+          {!isHeaderVisible && (
+            <motion.div
+              initial={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 20 }}
+              className="w-full flex flex-col items-center space-y-2 py-3 border-b-2 "
+            >
+              <div className="flex flex-col items-center space-y-1">
+                <motion.h1 layoutId="logo" className="font-[Oi] text-4xl">
+                  LookUp
+                </motion.h1>
+                <motion.p>Scan through the safari, that is the web.</motion.p>
+              </div>
+              <SearchBar
+                searchData={searchData ?? ""}
+                onSearchDataChange={setSearchData}
+                onClick={handleFetchSearchResults}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
+        <div
+          ref={searchResultRef}
+          className={`${searchData && isHeaderVisible ? "h-[80%] border-x" : searchData ? "h-3/4 border-x" : "h-auto"}  w-full px-2 py-3 overflow-y-auto flex flex-col items-start space-y-2 border-[var(--foreground)] lg:w-3/5`}
+        >
+          {loading ? (
+            <StatePage type="loading" />
+          ) : data?.results ? (
+            data.results.length > 0 ? (
+              data?.results.map(({ document_id, title, preview, url }) => (
                 <SearchCard
                   key={document_id}
                   title={title}
                   preview={preview}
                   url={url}
                 />
-              ))}
-            </div>
+              ))
+            ) : (
+              <StatePage type="empty" />
+            )
           ) : (
-            <StatePage type="empty" />
-          )
-        ) : (
-          <></>
-        )}
+            <></>
+          )}{" "}
+        </div>
       </main>
     </>
   );
