@@ -21,7 +21,7 @@ export default function SearchBar({
     <motion.form
       layoutId="search-bar"
       onSubmit={handleSubmit}
-      className="group w-9/10 flex items-center px-2 py-1 gap-1 rounded-lg bg-white transition-transform duration-400 outline-[var(--foreground)] active:outline-1 focus-within:outline-2 focus-within:px-1 lg:w-1/2"
+      className="group w-9/10 flex items-center px-2 py-1 gap-1 rounded-lg bg-white border transition-transform duration-400 outline-[var(--foreground)] focus-within:outline-2 focus-within:px-1 lg:w-1/2"
     >
       <input
         className="w-full outline-0 px-2 py-2 hide-search-cancel"

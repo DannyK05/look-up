@@ -32,12 +32,12 @@ function App() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed bg-[var(--background)] top-0 w-full flex items-center border-b-2 py-3 lg:px-3"
+            className="fixed bg-[var(--background)] top-0 border-b-2 w-full flex items-center py-3 lg:px-3"
           >
             <div className="w-full flex items-center space-x-2 px-1 py-3 lg:justify-center lg:px-6 lg:items-center">
               <motion.h1
                 layoutId="logo"
-                className="font-[Oi] lg:left lg:text-xl lg:fixed"
+                className="font-[Oi] lg:left-10 lg:text-xl lg:fixed"
               >
                 LookUp
               </motion.h1>
@@ -60,7 +60,7 @@ function App() {
             <motion.div
               initial={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 20 }}
-              className="w-full flex flex-col items-center space-y-2 py-3 border-b-2 "
+              className={`${data ? "border-b-2" : ""} w-full flex flex-col items-center space-y-2 py-3`}
             >
               <div className="flex flex-col items-center space-y-1">
                 <motion.h1 layoutId="logo" className="font-[Oi] text-4xl">
@@ -78,7 +78,7 @@ function App() {
         </AnimatePresence>
         <div
           ref={searchResultRef}
-          className={`${searchData && isHeaderVisible ? "h-[80%] border-x" : searchData ? "h-3/4 border-x" : "h-auto"}  w-full px-2 py-3 overflow-y-auto flex flex-col items-start space-y-2 border-[var(--foreground)] lg:w-3/5`}
+          className={`${isHeaderVisible && loading ? "h-[80%] border-x" : loading ? "h-3/4 border-x" : "h-auto"}  w-full px-2 py-3 overflow-y-auto flex flex-col items-start space-y-2 border-[var(--foreground)] lg:w-3/5`}
         >
           {loading ? (
             <StatePage type="loading" />
