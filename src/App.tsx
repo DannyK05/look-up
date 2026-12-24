@@ -32,7 +32,7 @@ function App() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed bg-[var(--background)] top-0 border-b-2 w-full flex items-center py-3 lg:px-3"
+            className="fixed z-10 bg-[var(--background)] top-0 border-b-2 w-full flex items-center py-3 lg:px-3"
           >
             <div className="w-full flex items-center space-x-2 px-1 py-3 lg:justify-center lg:px-6 lg:items-center">
               <motion.h1

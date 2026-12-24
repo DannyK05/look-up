@@ -1,75 +1,117 @@
-# React + TypeScript + Vite
+# Look Up
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Look Up** is a search engine built from the ground up to explore how modern search systems work, from crawling and indexing web pages to retrieving and ranking relevant documents.
 
-Currently, two official plugins are available:
+The project aims to provide a simple search experience backed by a custom-built search infrastructure rather than relying entirely on existing search engine services.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This repository contains the frontend application, responsible for providing the user interface through which users submit queries and explore search results.
 
-## React Compiler
+**Live Demo:** [look-up-iota.vercel.app](https://look-up-iota.vercel.app)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Backend Repository:** [DannyK05/search-engine](https://github.com/DannyK05/search-engine)
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Features
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Search Interface:** Submit queries through a clean, interactive search interface.
+- **Search Results:** Explore documents returned by the search API.
+- **Asynchronous Data Fetching:** Manage server requests and cached responses using TanStack Query.
+- **Interactive UI:** Smooth interface transitions and animations using Motion.
+- **Responsive Design:** A modern interface designed for different screen sizes.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Tech Stack
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Technology | Purpose |
+|---|---|
+| React 19 | UI development |
+| TypeScript | Static typing |
+| Vite | Development server and build tooling |
+| Tailwind CSS 4 | Styling |
+| TanStack Query | Server-state management and data fetching |
+| Motion | Animations and transitions |
 
+## Getting Started
+
+### Prerequisites
+
+- Node.js (LTS recommended)
+- npm
+- Git
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/DannyK05/look-up.git
+   ```
+
+2. Navigate into the project directory:
+
+   ```bash
+   cd look-up
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Configure the backend API connection using the environment configuration expected by the application.
+
+5. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+The application will be available at:
+
+```text
+http://localhost:5173
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Available Scripts
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Command | Description |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run build` | Runs TypeScript checks and builds the application |
+| `npm run lint` | Runs ESLint |
+| `npm run preview` | Previews the production build locally |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Backend Integration
 
+Look Up communicates with a separately developed backend that handles the core search engine functionality.
+
+The backend consists of two major components:
+
+**1. Web Crawler**
+
+Responsible for discovering web pages, extracting their content, processing text, and indexing documents for search.
+
+**2. Search API Server**
+
+Responsible for accepting search queries, retrieving indexed documents, ranking results, and returning relevant responses to the frontend.
+
+The backend uses Python, FastAPI, and PostgreSQL.
+
+For more information about the crawling pipeline, indexing process, search implementation, and API architecture, visit:
+
+[**Look Up Backend – search-engine**](https://github.com/DannyK05/search-engine)
+
+## Deployment
+
+The frontend is deployed on Vercel.
+
+**Live Application:** [https://look-up-iota.vercel.app](https://look-up-iota.vercel.app)
+
+To generate a production build locally:
+
+```bash
+npm run build
 ```
+
+The optimized production files are generated in the `dist` directory.
